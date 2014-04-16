@@ -1,1 +1,50 @@
-## Development
+## Dev environment
+
+## Project details
+
+### How to build
+
+#### Release
+From the [base directory](https://github.com/KanoComputing/kdesk) you can invoke make to build a *release version*: `$ make`  
+
+#### Debug
+Alternatively, if you prefer to work on further development you should build a *debug version*: `$ make debug`  
+
+The debug version will inline debug statements across all major operations to easily follow up the code. The debug statements are defined as inlined code, which means they are completely removed on release versions, hence compacting the binary and speeding up the work.  
+
+You can easily tell if you are running a debug build because the desktop icons will show a narrow black border. To build the Debian package just execute the following: `$ debuild -us -uc`  
+
+The binaries are self-contained in 2 files: *kdesk* and *kdesk-eglsaver*. Their runtime and build dependencies are defined in the file *debian/control*.
+
+*kdesk* plays well under Kano OS, Debian-based systems and also on Intel. You can run it on top of a VNC session using Fluxbox or other window managers during testing/development.  
+
+### Screensaver
+
+*kdesk-eglsaver* is *kdesk* openGL screen saver. The source files can be found [here](https://github.com/KanoComputing/kdesk/tree/master/src/kdesk-eglsaver).
+
+#### Build
+Just type `$ make`  
+
+You will need to change the variable `OPTDIR` in the *Makefile* to point to your Raspberry `/opt` include files and libraries. Usually this is provided by the Raspbian package "raspberrypi-firmware".  
+
+#### Icon RAW format
+
+Icons are in raw byte format, no encoding, for faster load times.  
+
+In order to convert the icons for the cube surfaces, they must be 128x128, 3bpp and no alpha channel. To obtain these raw formats use [imagemagick](http://www.imagemagick.org/) and follow these simple steps:
+
+`$ convert source.png -resize 128x128! -alpha off clean.png`  
+`$ convert clean.png -size 128x128 -endian LSB -flip rgb:source.raw`  
+
+This gives each bitmap a small size footprint of 45K Bytes.  
+
+The default build process will provide 3 sample Kano bitmaps embedded as C array structures, so the binary does not rely on external files and at the same time loads a bit faster.  
+
+#### Building your own screensaver
+
+You can provide your own screensaver program. In such case please keep in mind the following rules to integrate nicely into *kdesk*:
+
+* Provide an initial wait delay of approximately 1 second for seamless user experience.
+* Periodically listen for user input events from keyboard/mouse (/dev/input is a good source)
+* Upon reception of user input, just terminate the program and *kdesk* will take over control
+* If you'd like *kdesk* to refresh the graphical desktop upon termination, set your return code to 0, any other value will not refresh the X screen.
