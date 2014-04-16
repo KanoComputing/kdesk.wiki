@@ -35,7 +35,7 @@ Normal *kdesk* invocation is simply done by running `kdesk &` from the command l
 * `kdesk -w`: draws the desktop wallpaper and quits  
 
 ### Configuration files
-There are different configurations files: `deskrc` and a `kdesktop` file per icon.  
+There are different configuration files: `deskrc` and a `kdesktop` file per icon.  
 
 #### kdeskrc
 Configuration of the desktop is handled by the file `homedir/.deskrc` or `/usr/share/kano-desktop/kdesk/kdeskrc` on its absence.  
