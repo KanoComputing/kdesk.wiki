@@ -1,1 +1,77 @@
-## Kdesk
+## The tool
+
+Kano Desktop Manager, aka *kdesk*, is an app specifically designed to work on KanoOS and other Debian based systems. It is responsible for presenting the desktop background image, desktop icons and an egl screensaver.  
+
+Other desktop managers, specially [idesk](https://github.com/neagix/idesk) and [vdesk](http://xvnkb.sourceforge.net/?menu=vdesk&lang=en), have been an inspiration for this tool, which has been implemented from scratch by the Kano team.  
+ 
+*kdesk* provides a connection with the notify library for Openbox window manager and others, so the hourglass start-up feature works seamlessly.  
+
+It comes with the following additional features:
+   * icon sounds on desktop startup, icon startup, and disabled icon double click events
+   * cost effective screen saver mechanism
+   * a screen saver based on native RaspberryPI openGL in the GPU
+
+## How to install it
+
+### Kano OS
+*kdesk* is installed by default in Kano OS.  
+Package name: `kdesk`  
+Binaries:  
+* `/usr/bin/kdesk`  
+* `/usr/bin/kdesk-eglsaver`  
+
+### Other environments
+Follow the [development instructions](https://github.com/KanoComputing/kdesk/wiki/Development)
+
+### Manual installation
+To replace the default desktop icon manager in LXDE, edit this file `/etc/xdg/lxsession/LXDE/autostart` by adding `@kdesk`.  
+
+In debug mode, you can save a log of the progress replacing the above line with this: `/bin/bash -c "kdesk > /tmp/kdesk.log 2>&1`  
+
+## How it works
+
+Normal *kdesk* invocation is simply done by running `kdesk &` from the command line or through the Xinitrc of your choice. `kdesk -h` will give you a brief help along with 2 more options:  
+* `kdesk -t`: tests and displays your current configuration 
+* `kdesk -w`: draws the desktop wallpaper and quits  
+
+### Configuration files
+There are different configurations files: `deskrc` and a `kdesktop` file per icon.  
+
+#### kdeskrc
+Configuration of the desktop is handled by the file `homedir/.deskrc` or `/usr/share/kano-desktop/kdesk/kdeskrc` on its absence.  
+
+The following keywords allow for extra functionalities in *kdesk* itself:  
+* *ScreenSaverTimeout* - Time in seconds of user idle time before the screen saver should start. The value 0 disables the screen saver.
+* *ScreenSaverProgram* - The path to a program to be started as the screen saver. The program should itself watch for further user input and exit.
+* *EnableSound* - If this flag is set to true, sounds will be enabled
+* *SoundWelcome* - Path to an mp3 sound file to be played on kdesk startup
+* *SoundLaunchApp* - Path to an mp3 sound file to be played when the user double clicks on a disabled icon
+* *SoundDisabledIcon* - Path to an mp3 sound file to be played when the user double clicks and starts an app
+* *OneClick* - If this flag is set to true, one single mouse click will start the icon apps. Default is false.
+* *Background.File-medium* - Filename of the wallpaper image used for Medium resolution screens (see ScreenMedResWidth)
+* *ScreenMedResWidth* - Minimal screen width of the screen in pixels to be considered as high resolution wallpaper mode. If the screen resolution falls below this width, the wallpaper "Background.File-medium" will be displayed. instead of the high resolution ones (background.file-4-3, background.file-16-9). The default is none, which means high resolution.
+* *MouseHoverIcon* - ID of a mouse pointer to display when mouse moves over each icon. The default is XC_hand1 (#58), a waiting hand icon as defined by the official font icon cursor table, which can be replaced by themes: http://tronche.com/gui/x/xlib/appendix/b/ Please provide the constants in numerical form.  
+
+#### kdesktop files
+Icons are defined in independent files located under `/usr/share/kano-desktop/kdesk/kdesktop` directory, and also under `homedir/.kdesktop`.  
+
+The following keywords allow for additional functionalities to each icon on the desktop:  
+* *Singleton* - When this flag is set to true, kdesk will only allow a single running instance of this app
+* *AppID* - Unique pattern to the icon program command line used to decide if the application is running for Singleton icons
+* *IconHover* - Path and filename to a second texture icon that will be drawn when the mouse moves over the icon
+* *HoverXOffest* - Number of pixels to displace the second texture icon to the right of the original icon position
+* *HoverYOffest* - Number of pixels to displace the second texture icon to the bottom from the original icon position
+* *HoverTransparent* - Wether the second texture icon is blended on top of the original icon during mouse over motions. A value of zero (default) means no blending, 255 meaning strong color blending. Intermediate values in the 100 range create a smooth mix of both blended images.
+
+
+### Screensaver
+
+#### Kdesk-eglsaver
+
+This app is *kdesk's* default screen saver. It renders three bitmaps on a black background screen which are rotated on a 3D effect in slow motion. It uses the native RaspberryPI Opengl GPU features thus it looks very comfortable to the user, consumes low CPU power and completely hides applications which would draw on the framebuffer, as is the case with *Minecraft* or *omxplayer*.  
+
+#### Kfbsaver
+
+*Kfbsaver* is a framebuffer based screen saver showing a fixed color on top of the desktop. It was developed as a first approach for integrating into Kanux but it is no optimally fitted as it causes flickering effects with framebuffer based apps like Minecraft and omxplayer. It is not being built/packaged.
+
+You should use *kdesk-eglsaver* instead.
