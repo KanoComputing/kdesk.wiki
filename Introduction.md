@@ -1,15 +1,14 @@
 ## The tool
 
-Kano Desktop Manager, aka *kdesk*, is an app specifically designed to work on KanoOS and other Debian based systems. It is responsible for presenting the desktop background image, desktop icons and an egl screensaver.  
 
-Other desktop managers, specially [idesk](https://github.com/neagix/idesk) and [vdesk](http://xvnkb.sourceforge.net/?menu=vdesk&lang=en), have been an inspiration for this tool, which has been implemented from scratch by the Kano team.  
- 
-*kdesk* provides a connection with the notify library for Openbox window manager and others, so the hourglass start-up feature works seamlessly.  
+Kano Desktop Manager, aka *kdesk*, is a lightweight desktop manager optimized for Kano OS and other Debian-based systems, including the desktop background image, icons, and egl screensaver. 
 
-It comes with the following additional features:
-   * icon sounds on desktop startup, icon startup, and disabled icon double click events
-   * cost effective screen saver mechanism
-   * a screen saver based on native RaspberryPI openGL in the GPU
+We’ve created the utility from scratch, with inspiration taken from other desktop managers, especially [idesk](https://github.com/neagix/idesk) and [vdesk](http://xvnkb.sourceforge.net/?menu=vdesk&lang=en).
+
+Features: 
+* optimized connection with the notify library for Openbox window manager and others, so the hourglass start-up feature works seamlessly
+* 100% customizable background, icons, screensaver
+* efficient screensaver with low CPU usage
 
 ## How to install it
 
