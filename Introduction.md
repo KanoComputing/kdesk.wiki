@@ -33,10 +33,10 @@ Normal *kdesk* invocation is simply done by running `kdesk &` from the command l
 * `kdesk -w`: draws the desktop wallpaper and quits  
 
 ### Configuration files
-There are different configuration files: `deskrc` and a `kdesktop` file per icon.  
+There is a global settings configuration file: `.kdeskrc` and a `kdesktop` directory which contains ```.lnk``` files, each one defines a desktop icon.
 
 #### kdeskrc
-Configuration of the desktop is handled by the file `homedir/.deskrc` or `/usr/share/kano-desktop/kdesk/kdeskrc` on its absence.  
+Configuration of the desktop is handled by the file `/usr/share/kano-desktop/kdesk/.kdeskrc`. Any or all of these settings can be overriden on a per-user basis by a file of the same name contained in your home directory. Single entries  will suffice so for example you can override the background by simply having the key ```Background.File-4-3``` in your homedir .kdeskrc file.
 
 The following keywords allow for extra functionalities in *kdesk* itself:  
 * *ScreenSaverTimeout* - Time in seconds of user idle time before the screen saver should start. The value 0 disables the screen saver.
