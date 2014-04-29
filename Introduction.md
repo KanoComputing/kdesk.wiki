@@ -38,6 +38,8 @@ There is a global settings configuration file: `.kdeskrc` and a `kdesktop` direc
 #### kdeskrc
 Configuration of the desktop is handled by the file `/usr/share/kano-desktop/kdesk/.kdeskrc`. Any or all of these settings can be overriden on a per-user basis by a file of the same name contained in your home directory. Single entries  will suffice so for example you can override the background by simply having the key ```Background.File-4-3``` in your homedir .kdeskrc file.
 
+Kdesk will only fail if neither of these files can be found or parsed.
+
 The following keywords allow for extra functionalities in *kdesk* itself:  
 * *ScreenSaverTimeout* - Time in seconds of user idle time before the screen saver should start. The value 0 disables the screen saver.
 * *ScreenSaverProgram* - The path to a program to be started as the screen saver. The program should itself watch for further user input and exit.
