@@ -54,7 +54,15 @@ The following keywords allow for extra functionalities in *kdesk* itself:
 
 #### Kdesk Refresh
 
-Kdesk provides for a signal handler to refresh its settings, so if you ```kill -USR1 $(pidof kdesk)``` it will reload your configuration and icon files and recreate the desktop. The wallpaper will also be reloaded.
+Kdesk provides for a signal handler to refresh its settings. It will reload your configuration and icon files and recreate the desktop. The wallpaper will also be reloaded.
+
+There are 2 ways to achieve this: If you are bound to the XServer display, just do:
+
+``` $ kdesk -r```
+
+If you are outside the display (ssh remote session for example) you can do:
+
+``` kill -USR1 $(pidof kdesk)``` 
 
 #### kdesktop files
 Icons are defined in independent files located under `/usr/share/kano-desktop/kdesk/kdesktop` directory, and also under `homedir/.kdesktop`.  
