@@ -31,6 +31,7 @@ In debug mode, you can save a log of the progress replacing the above line with 
 Normal *kdesk* invocation is simply done by running `kdesk &` from the command line or through the Xinitrc of your choice. `kdesk -h` will give you a brief help along with 2 more options:  
 * `kdesk -t`: tests and displays your current configuration 
 * `kdesk -w`: draws the desktop wallpaper and quits  
+* `kdesk -r`: refresh the settings  
 
 ### Configuration files
 There is a global settings configuration file: `.kdeskrc` and a `kdesktop` directory which contains ```.lnk``` files, each one defines a desktop icon.
