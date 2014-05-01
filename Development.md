@@ -1,7 +1,7 @@
 ## Dev environment
 1. Make sure you install and start [Kano DevBox](https://github.com/KanoComputing/kano-debber/wiki/Kano-DevBox)
 2. Install *kdesk* using the icon on the desktop
-![Imgur](http://i.imgur.com/8ompygB.png?1)
+![desktop](http://dev.kano.me/public/devbox-screenshot.png)
 3. Now you will be able to run and develop *kdesk* on Kano DevBox! 
 4. Open a terminal and type `kdesk &`
 
