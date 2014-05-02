@@ -102,6 +102,6 @@ Now, in your IconExit script do whatever logic processing you need to decide wha
 
  * ```Icon: mynewicon.png``` will change the icon immediately.
  * ```Caption: My new title``` will do the same for the text rendered just below the icon.
- * ```Message: This is a new icon status``` will render a text message at either side of the icon (see the new icon flag ```valign```).
+ * ```Message: This is a new icon status``` will render a text message at either side of the icon (see the new icon flag ```halign``` for horizontal alignment).
 
 The IconExit script can be written in any language and it uses the standard output to communicate with Kdesk, so it can be anything from a bash script to Python to a C program.
