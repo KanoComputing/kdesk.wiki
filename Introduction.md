@@ -75,7 +75,7 @@ The following keywords allow for additional functionalities to each icon on the 
 * *HoverXOffest* - Number of pixels to displace the second texture icon to the right of the original icon position
 * *HoverYOffest* - Number of pixels to displace the second texture icon to the bottom from the original icon position
 * *HoverTransparent* - Wether the second texture icon is blended on top of the original icon during mouse over motions. A value of zero (default) means no blending, 255 meaning strong color blending. Intermediate values in the 100 range create a smooth mix of both blended images.
-
+* *Message* - A text literal which is rendered next to the icon. Default is to the right. The icon's width attribute needs to be wide enough for the text to fit. It supports dual-line with the OR character marker *|*, in this case the text below will be rendered with a font size 2 points smaller.
 
 ### Screensaver
 
