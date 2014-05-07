@@ -89,19 +89,19 @@ This app is *kdesk's* default screen saver. It renders three bitmaps on a black 
 
 You should use *kdesk-eglsaver* instead.
 
-#### Kdesk Icon Exits
+#### Kdesk Icon Hooks
 
-Introduced in Kdesk version 1.02 is the concept of Icon Exits. This facility enables you to change visual aspects of the icons at run-time via alert signals ```kdesk -a```. Perhaps you want to bring life to an icon to visually tell if Internet is up and change the icon image on the fly? Then this is for you. Here's how it works:
+Introduced in Kdesk version 1.02 is the concept of Icon Hooks. This facility enables you to change visual aspects of the icons at run-time via signals ```kdesk -a icon_name```. Perhaps you want to bring life to an icon to visually tell if Internet is up and change the icon image on the fly? Then this is for you. Here's how it works:
 
- * Add the key ```IconExit``` in .kdeskrc to point to a program of your choice, the icon exit script
+ * Add the key ```IconHook``` in .kdeskrc to point to a program of your choice, the icon hook script
  * Start kdesk as you normally would
  * From a terminal type ```kdesk -a icon``` where *icon* is the filename of the desktop icon you want to animate - without the *.lnk* extension.
- * Kdesk will execute your Icon Exit program giving you the name of your icon, so you can change its appearance
+ * Kdesk will execute your Icon Hook program giving you the name of your icon, so you can change its appearance
 
-Now, in your IconExit script do whatever logic processing you need to decide what visual changes need be seen, and tell kdesk via stdout which flags you want changed, for example: 
+Now, in your Icon Hook script do whatever logic processing you need to decide what visual changes need be applied, and tell kdesk via stdout which flags you want changed, for example: 
 
  * ```Icon: mynewicon.png``` will change the icon immediately.
  * ```Caption: My new title``` will do the same for the text rendered just below the icon.
  * ```Message: This is a new icon status``` will render a text message at either side of the icon (see the new icon flag ```halign``` for horizontal alignment).
 
-The IconExit script can be written in any language and it uses the standard output to communicate with Kdesk, so it can be anything from a bash script to Python to a C program.
+The Icon Hook script can be written in any language and it uses the standard output to communicate with Kdesk, so it can be anything from a bash script to Python to a C program.
