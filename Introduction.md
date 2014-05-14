@@ -69,10 +69,11 @@ If you are outside the display (ssh remote session for example) you can do:
 #### kdesktop files
 Icons are defined in independent files located under `/usr/share/kano-desktop/kdesk/kdesktop` directory, and also under `homedir/.kdesktop`.  
 
-The following keywords allow for additional functionalities to each icon on the desktop:  
+The following optional keywords allow for extra functionality applied to each icon on the desktop.
+
 * *Singleton* - When this flag is set to true, kdesk will only allow a single running instance of this app
 * *AppID* - Unique pattern to the icon program command line used to decide if the application is running for Singleton icons
-* *IconHover* - Path and filename to a second texture icon that will be drawn when the mouse moves over the icon. This attribute is optional.
+* *IconHover* - Path and filename to a second texture icon that will be drawn when the mouse moves over the icon.
 * *HoverXOffest* - Number of pixels to displace the second texture icon to the right of the original icon position
 * *HoverYOffest* - Number of pixels to displace the second texture icon to the bottom from the original icon position
 * *HoverTransparent* - Wether the second texture icon is blended on top of the original icon during mouse over motions. A value of zero (default) means no blending, 255 meaning strong color blending. Intermediate values in the 100 range create a smooth mix of both blended images.
