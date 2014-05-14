@@ -72,7 +72,7 @@ Icons are defined in independent files located under `/usr/share/kano-desktop/kd
 The following keywords allow for additional functionalities to each icon on the desktop:  
 * *Singleton* - When this flag is set to true, kdesk will only allow a single running instance of this app
 * *AppID* - Unique pattern to the icon program command line used to decide if the application is running for Singleton icons
-* *IconHover* - Path and filename to a second texture icon that will be drawn when the mouse moves over the icon
+* *IconHover* - Path and filename to a second texture icon that will be drawn when the mouse moves over the icon. This attribute is optional.
 * *HoverXOffest* - Number of pixels to displace the second texture icon to the right of the original icon position
 * *HoverYOffest* - Number of pixels to displace the second texture icon to the bottom from the original icon position
 * *HoverTransparent* - Wether the second texture icon is blended on top of the original icon during mouse over motions. A value of zero (default) means no blending, 255 meaning strong color blending. Intermediate values in the 100 range create a smooth mix of both blended images.
