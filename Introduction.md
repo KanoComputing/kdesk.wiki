@@ -98,7 +98,7 @@ Introduced in Kdesk version 1.02 is the concept of Icon Hooks. This facility ena
 
  * Add the key ```IconHook``` in .kdeskrc to point to a program of your choice, the icon hook script
  * Start kdesk as you normally would
- * From a terminal type ```kdesk -a icon``` where *icon* is the filename of the desktop icon you want to animate - without the *.lnk* extension.
+ * From a terminal type ```kdesk -a icon``` where *icon* is the filename of the desktop icon you want to animate - without the *.lnk* extension. Names are case insensitive.
  * Kdesk will execute your Icon Hook program giving you the name of your icon, so you can change its appearance
 
 Now, in your Icon Hook script do whatever logic processing you need to decide what visual changes need be applied, and tell kdesk via stdout which flags you want changed, for example: 
