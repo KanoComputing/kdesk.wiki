@@ -108,3 +108,15 @@ Now, in your Icon Hook script do whatever logic processing you need to decide wh
  * ```Message: This is a new icon status``` will render a text message at either side of the icon (see the new icon flag ```halign``` for horizontal alignment).
 
 The Icon Hook script can be written in any language and it uses the standard output to communicate with Kdesk, so it can be anything from a bash script to Python to a C program.
+
+#### Kdesk Screen Saver Hooks
+
+In the same way kdesk provides for icon hooks, it also delivers hooks for the screen saver.
+There are 2 hooks in place: *ScreenSaverStart* and *ScreenSaverStop*.
+
+The fist one is sent when the inactivity time exceeds the screen saver timeout so it’s time to start it.
+A return value of 0 means proceed with the screen saver, while any other value means cancel the screen saver. The end user will not notice and change in the UIX desktop, it will be silently cancelled.
+
+The second hook is called when the screen saver is stopped as a result of the user moving the mouse or keyboard. No relevant return code is used in this case.
+
+These 2 hooks are sent to the script specified under ```IconHook``` in ```.kdeskrc``` with the first parameter being "ScreenSaverStart" or "ScreenSaverStop".
