@@ -80,6 +80,18 @@ The following optional keywords allow for extra functionality applied to each ic
 * *Message* - A text literal which is rendered next to the icon. Default is to the right. The icon's width attribute needs to be wide enough for the text to fit. It supports dual-line with the OR character marker *|*, in this case the text below will be rendered with a font size 2 points smaller.
 * *IconStamp* - Path and filename to an additional icon which is drawn on top of the first one, centered, and respecting the alpha channel. It is changeable via Icon Hooks so you can animate a frame around the icon, or conversely, change a central icon around a frame, dynamically. *IconHover* can still be applied even when IconStamp is in effect, and it will be rendered taking the *Icon* attribute image dimensions.
 
+##### Icon Grids
+
+Icon Grids enable you ask Kdesk to position the icons on the desktop for you. You can turn it on by putting the following into the icon config file:
+
+Relative-to: grid
+X: <grid-location-hint>
+Y: <grid-location-hint>
+
+kdesk will try to satisfy the field based on your location hints, but in cases it cannot, it will position the icon automatically. In case you don't care about the position of the icon at all, just set X and Y to 'auto'.
+
+Note that the attributes Width and Height are IGNORED when the icon is put into the grid! Both of them are forced to 128 by default, or by the attributes ```GridWidth``` and ```GridHeight``` in the *.kdeskrc* file, so the grid is uniform.
+
 ### Screensaver
 
 #### Kdesk-eglsaver
