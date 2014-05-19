@@ -84,9 +84,11 @@ The following optional keywords allow for extra functionality applied to each ic
 
 Icon Grids enable you ask Kdesk to position the icons on the desktop for you. You can turn it on by putting the following into the icon config file:
 
+```
 Relative-to: grid
 X: <grid-location-hint>
 Y: <grid-location-hint>
+```
 
 kdesk will try to satisfy the field based on your location hints, but in cases it cannot, it will position the icon automatically. In case you don't care about the position of the icon at all, just set X and Y to 'auto'.
 
