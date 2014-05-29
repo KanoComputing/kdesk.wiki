@@ -73,7 +73,7 @@ Icons are defined in independent files located under `/usr/share/kano-desktop/kd
 The following optional keywords allow for extra functionality applied to each icon on the desktop.
 
 * *Singleton* - When this flag is set to true, kdesk will only allow a single running instance of this app
-* *AppID* - Unique pattern to the icon program command line used to decide if the application is running for Singleton icons
+* *AppID* - This attribute is used for Singleton applications to decide wether the application is running or not. KDesk uses the application window title and class name (as returned for example by the GNU tool XWinInfo) to match against this attribute.
 * *IconHover* - Path and filename to a second texture icon that will be drawn when the mouse moves over the icon.
 * *HoverXOffest* - Number of pixels to displace the second texture icon to the right of the original icon position
 * *HoverYOffest* - Number of pixels to displace the second texture icon to the bottom from the original icon position
