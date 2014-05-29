@@ -41,7 +41,8 @@ Configuration of the desktop is handled by the file `/usr/share/kano-desktop/kde
 
 Kdesk will only fail if neither of these files can be found or parsed.
 
-The following keywords allow for extra functionalities in *kdesk* itself:  
+The following keywords allow for extra functionalities in *kdesk* itself:
+ 
 * *ScreenSaverTimeout* - Time in seconds of user idle time before the screen saver should start. The value 0 disables the screen saver.
 * *ScreenSaverProgram* - The path to a program to be started as the screen saver. The program should itself watch for further user input and exit.
 * *EnableSound* - If this flag is set to true, sounds will be enabled
@@ -54,6 +55,7 @@ The following keywords allow for extra functionalities in *kdesk* itself:
 * *MouseHoverIcon* - ID of a mouse pointer to display when mouse moves over each icon. The default is XC_hand1 (#58), a waiting hand icon as defined by the official font icon cursor table, which can be replaced by themes: http://tronche.com/gui/x/xlib/appendix/b/ Please provide the constants in numerical form.  
 * *Transparency* - Applies a transparency level to each icon on the desktop. A value from 1 to 255 can be supplied. 1 is totally transparent, 255 completely opaque. The default is 255.
 * *GridWidth* and *GridHeight* - By default the grid size is set to 128x128 pixels for each icon. These settings allow for changing it. This sets the size of the icon boxes, which includes space for the attributes *Message*, *HoverIcon* and *Caption*.
+* *MaximizeSingleton* - boolean setting which when set to *true* will bring your icon's application to the foreground when the icon is clicked. The icon's *AppID* attribute will be used to find your app's window.
 
 #### Kdesk Refresh
 
