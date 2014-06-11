@@ -82,6 +82,7 @@ The following optional keywords allow for extra functionality applied to each ic
 * *HoverTransparent* - Wether the second texture icon is blended on top of the original icon during mouse over motions. A value of zero (default) means no blending, 255 meaning strong color blending. Intermediate values in the 100 range create a smooth mix of both blended images.
 * *Message* - A text literal which is rendered next to the icon. Default is to the right. The icon's width attribute needs to be wide enough for the text to fit. It supports dual-line with the OR character marker *|*, in this case the text below will be rendered with a font size 2 points smaller.
 * *IconStamp* - Path and filename to an additional icon which is drawn on top of the first one, centered, and respecting the alpha channel. It is changeable via Icon Hooks so you can animate a frame around the icon, or conversely, change a central icon around a frame, dynamically. *IconHover* can still be applied even when IconStamp is in effect, and it will be rendered taking the *Icon* attribute image dimensions.
+* *HAlign* - Wether the icon should be align the the *left* or *right* of the icon box. This is specially useful when using the *Message* attribute.
 
 ##### Icon Grids
 
