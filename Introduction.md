@@ -146,11 +146,11 @@ Kdesk includes a library with a very simple API to provide for a mouse visual fe
 
 Clients can load and use the library dynamically, there are 2 samples in Python and C++ to help you on that. The implementation follows these simple 2 steps:
 
-1. Before starting an application, clients call ```kdesk_hourglass_start``` providing the application name. The application name is the title name as it appears when the program is seen on the desktop (not the command line).
+ * Before starting an application, clients call ```kdesk_hourglass_start``` providing the application name. The application name is the title name as it appears when the program is seen on the desktop (not the command line).
 
 At this point the mouse pointer will change to an hourglass icon. When the application is responsive the system will automatically change the mouse pointer back to its original state.
 
-2. If for some reason your app fails to start you should call ```kdesk_hourglass_end``` to remove the hourglass and restore the original pointer. If you can’t detect this situation and fail to do so the system will do it for you after a timeout of 20 seconds.
+ * If for some reason your app fails to start you should call ```kdesk_hourglass_end``` to remove the hourglass and restore the original pointer. If you can’t detect this situation and fail to do so the system will do it for you after a timeout of 20 seconds.
 
 Additionally, all mouse click events are discarded when the hourglass mode is on, effectively avoiding the disruption of your apps responsiveness.
 
