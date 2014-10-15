@@ -142,16 +142,16 @@ These 2 hooks are sent to the script specified under ```IconHook``` in ```.kdesk
 
 #### System hourglass support
 
-Kdesk includes a library with a very simple API to provide for a mouse visual feedback when applications are started in the form of a waiting hourglass image. ```libkdesk-hourglass``` contains 2 functions: ```kdesk_hourglass_start``` and ```kdesk_hourglass_end```.
+Kdesk includes a library with a very simple API to provide for a mouse visual feedback when applications are started in the form of a waiting hourglass image. ```libkdesk-hourglass``` contains 3 APIs: ```kdesk_hourglass_start```, ```kdesk_hourglass_start_appcmd``` and ```kdesk_hourglass_end```.
 
-Clients can load and use the library dynamically, there are 2 samples in Python and C++ to help you on that. The implementation follows these simple 2 steps:
+Clients can load and use the library dynamically, there are source samples in Python and C++ to help you on that. The implementation follows these simple 2 steps:
 
- * Before starting an application, clients call ```kdesk_hourglass_start``` providing the application name. The application name is the title name as it appears when the program is seen on the desktop (not the command line).
+ * Before starting an application, clients call ```kdesk_hourglass_start``` or ```kdesk_hourglass_start_appcmd``` providing either the application name or the app's binary filename. The application name is the name as reported by X11 ```WC_NAME```, normally it's the title. You can find it using the ```xwininfo -tree -root``` tool. The former API accepts the program name without parameters. It can include the pathname as well.
 
 At this point the mouse pointer will change to an hourglass icon. When the application is responsive the system will automatically change the mouse pointer back to its original state.
 
  * If for some reason your app fails to start you should call ```kdesk_hourglass_end``` to remove the hourglass and restore the original pointer. If you can’t detect this situation and fail to do so the system will do it for you after a timeout of 20 seconds.
 
-Additionally, all mouse click events are discarded when the hourglass mode is on, effectively avoiding the disruption of your apps responsiveness.
+ * It is safe to call ```kdesk_hourglass_start / appcmd``` with an empty string and remove the hourglass ay any point afterwards before the 20 seconds timeout expires.
 
-This option will be available starting on Kanux 1.2.3
+Keep in mind that all mouse events are discarded when the hourglass mode is on, this means that your apps will not receive any click or move events until the hourglass is turned off.
