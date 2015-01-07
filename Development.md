@@ -39,6 +39,35 @@ $ gdb /usr/bin/kdesk /tmp/core-my-pid
 
 If you use kdesk-dbg instead, you will get a complete source code stacktrace with the ```bt full``` command.
 
+### Automation tests
+
+When it comes to testing your desktop apps running through kdesk, there is one very useful tool that greatly simplifies the process and avoids having to do it manually. It is also a great choice to prepare interactive GUI sessions and play them back to the audience on a big screen.
+
+Just follow these simple steps:
+
+``` $ sudo apt-get install xnee```
+
+From an ssh session start a recording GUI session
+
+```
+ $ export DISPLAY=:0
+ $ cnee --record --mouse --keyboard -o myplayback.xns
+```
+
+At this point all interaction on the desktop is being saved to the file. Once complete just hit Ctrl-C to stop recording. Below is an example to replay a session over and over, including a kdesk icon refresh request after each iteration:
+
+```
+#!/bin/bash
+
+while :
+do
+        cnee --replay --mouse --keyboard -ns -sp 200 -f myplayback.xns
+        sleep 3
+        kdesk -r
+        sleep 5
+done
+```
+
 ### Screensaver
 
 *kdesk-eglsaver* is *kdesk* openGL screen saver. The source files can be found [here](https://github.com/KanoComputing/kdesk/tree/master/src/kdesk-eglsaver).
