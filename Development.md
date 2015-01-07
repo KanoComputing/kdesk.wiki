@@ -23,6 +23,22 @@ The binaries are self-contained in 2 files: *kdesk* and *kdesk-eglsaver*. Their 
 
 *kdesk* plays well under Kano OS, Debian-based systems and also on Intel. You can run it on top of a VNC session using Fluxbox or other window managers during testing/development.  
 
+### Degugging tips
+
+Locating a bug at run time can be quite tricky sometimes. You can tell Linux to save a core dump file for you to inspect the crash afterwards:
+
+ 1. edit /etc/sysctl.conf and add the line ```kernel.core_pattern = /tmp/core-%e-%p```
+ 2. edit /etc/security/limits.conf and add the line ```* soft core unlimited```
+
+Reboot the system. You can easily test it with ```kill -s SEGV $(pidof kdesk)```.
+A dump file will be available under /tmp which you can inspect like this:
+
+```
+$ gdb /usr/bin/kdesk /tmp/core-my-pid
+```
+
+If you use kdesk-dbg instead, you will get a complete source code stacktrace with the ```bt full``` command.
+
 ### Screensaver
 
 *kdesk-eglsaver* is *kdesk* openGL screen saver. The source files can be found [here](https://github.com/KanoComputing/kdesk/tree/master/src/kdesk-eglsaver).
