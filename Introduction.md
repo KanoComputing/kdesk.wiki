@@ -87,7 +87,7 @@ The following optional keywords allow for extra functionality applied to each ic
 * *IconStamp* - Path and filename to an additional icon which is drawn on top of the first one, centered, and respecting the alpha channel. It is changeable via Icon Hooks so you can animate a frame around the icon, or conversely, change a central icon around a frame, dynamically. *IconHover* can still be applied even when IconStamp is in effect, and it will be rendered taking the *Icon* attribute image dimensions.
 * *HAlign* - Wether the icon should be align the the *left* or *right* of the icon box. This is specially useful when using the *Message* attribute.
 
-It is possible to use svg icons. In this case kdesk will convert them to png files, place them in your home cache directory `.cache/kdesk/icons`, and replace the paths autoamtically. The cache directory will be recreated automatically during a normal kdesk load and refresh as well `kdesk -r`.
+It is possible to use svg icons. In this case kdesk will convert them to png files, place them in your home cache directory `.cache/kdesk/icons`, and replace the paths automatically. The cache directory will be recreated during a normal kdesk load and a refresh as well `kdesk -r` if it is not found.
 
 ##### Icon Grids
 
