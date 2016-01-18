@@ -37,6 +37,7 @@ Normal *kdesk* invocation is simply done by running `kdesk &` from the command l
 There is a global settings configuration file: `.kdeskrc` and a `kdesktop` directory which contains ```.lnk``` files, each one defines a desktop icon.
 
 #### kdeskrc
+
 Configuration of the desktop is handled by the file `/usr/share/kano-desktop/kdesk/.kdeskrc`. Any or all of these settings can be overriden on a per-user basis by a file of the same name contained in your home directory. Single entries  will suffice so for example you can override the background by simply having the key ```Background.File-4-3``` in your homedir .kdeskrc file.
 
 Kdesk will only fail if neither of these files can be found or parsed.
@@ -57,6 +58,7 @@ The following keywords allow for extra functionalities in *kdesk* itself:
 * *GridWidth* and *GridHeight* - By default the grid size is set to 128x128 pixels for each icon. These settings allow for changing it. This sets the size of the icon boxes, which includes space for the attributes *Message*, *HoverIcon* and *Caption*.
 * *GridIconWidth* and *GridIconHeight* - All icons (images) placed inside a grid will be uniformly resized to these attributes. The values need to fall below *GridWidth* and *GridHeight*, as they define the containing area.
 * *MaximizeSingleton* - boolean setting which when set to *true* will bring your icon's application to the foreground when the icon is clicked. The icon's *AppID* attribute will be used to find your app's window. By default it is set to false.
+* *DefaultDesktopIcon* - Specifies a default icon in cases where the lnk files point to missing image files, or when the svg conversion fails for some reason.
 
 #### Kdesk Refresh
 
@@ -84,6 +86,8 @@ The following optional keywords allow for extra functionality applied to each ic
 * *Message* - A text literal which is rendered next to the icon. Default is to the right. The icon's width attribute needs to be wide enough for the text to fit. It supports dual-line with the OR character marker *|*, in this case the text below will be rendered with a font size 2 points smaller.
 * *IconStamp* - Path and filename to an additional icon which is drawn on top of the first one, centered, and respecting the alpha channel. It is changeable via Icon Hooks so you can animate a frame around the icon, or conversely, change a central icon around a frame, dynamically. *IconHover* can still be applied even when IconStamp is in effect, and it will be rendered taking the *Icon* attribute image dimensions.
 * *HAlign* - Wether the icon should be align the the *left* or *right* of the icon box. This is specially useful when using the *Message* attribute.
+
+It is possible to use svg icons. In this case kdesk will convert them to png files, place them in your home cache directory `.cache/kdesk/icons`, and replace the paths autoamtically. The cache directory will be recreated automatically during a normal kdesk load and refresh as well `kdesk -r`.
 
 ##### Icon Grids
 
